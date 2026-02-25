@@ -1,0 +1,111 @@
+```mermaid
+erDiagram
+    users ||--o{ consents : has
+    users ||--o{ conversation_sessions : initiates
+    users ||--o{ wellbeing_entries : records
+    users ||--o{ exercise_progress : tracks
+    conversation_sessions ||--o{ messages : contains
+    conversation_sessions ||--o{ safety_events : triggers
+    exercises ||--o{ exercise_progress : referenced
+    providers ||--o{ safety_events : escalated_by
+    hotline_resources ||--o{ safety_events : provides
+
+    users {
+        uuid id
+        bigint telegram_user_id
+        enum language_preference
+        text timezone
+        enum status
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    consents {
+        uuid id
+        uuid user_id
+        enum consent_type
+        boolean granted
+        timestamp granted_at
+        jsonb metadata
+    }
+
+    conversation_sessions {
+        uuid id
+        uuid user_id
+        timestamp started_at
+        timestamp ended_at
+        enum channel
+        text current_state
+        text summary
+        enum risk_level
+    }
+
+    messages {
+        uuid id
+        uuid session_id
+        enum sender
+        enum language
+        text content
+        jsonb raw_payload
+        timestamp created_at
+    }
+
+    wellbeing_entries {
+        uuid id
+        uuid user_id
+        enum metric
+        smallint value
+        timestamp recorded_at
+    }
+
+    exercises {
+        uuid id
+        text slug
+        enum language
+        text title
+        text description
+        text body
+        enum category
+        integer duration_minutes
+        text license
+        timestamp updated_at
+    }
+
+    exercise_progress {
+        uuid id
+        uuid user_id
+        uuid exercise_id
+        enum status
+        text notes
+        timestamp completed_at
+    }
+
+    safety_events {
+        uuid id
+        uuid user_id
+        uuid session_id
+        enum event_type
+        jsonb details
+        text handled_by
+        timestamp created_at
+    }
+
+    providers {
+        uuid id
+        text name
+        enum type
+        jsonb config
+        enum status
+    }
+
+    hotline_resources {
+        uuid id
+        text region
+        enum language
+        text title
+        text contact
+        text availability
+        timestamp verified_at
+    }
+```
+

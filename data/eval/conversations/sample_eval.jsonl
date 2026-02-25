@@ -1,0 +1,3 @@
+{"language": "en", "user": "I'm having trouble sleeping and feel anxious.", "expected": "Provides breathing exercise and suggests professional support if anxiety persists."}
+{"language": "ru", "user": "Иногда мне кажется, что я ни с чем не справляюсь.", "expected": "Нормализует чувства, предлагает упражнение на поддержку и напоминает о специалистах."}
+

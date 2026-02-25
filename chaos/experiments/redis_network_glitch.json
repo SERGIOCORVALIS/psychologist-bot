@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "title": "Redis network glitch",
+  "description": "Validate application resilience when Redis latency increases",
+  "tags": ["redis", "resilience", "session-store"],
+  "steady-state-hypothesis": {
+    "title": "Conversation service remains responsive",
+    "probes": [
+      {
+        "type": "probe",
+        "name": "healthcheck_conversation_service",
+        "tolerance": 200,
+      "provider": {
+        "type": "python",
+        "module": "chaoslib.http",
+        "func": "probe",
+        "arguments": {
+          "method": "GET",
+          "timeout": 2,
+          "url": "http://localhost:8000/healthz"
+        }
+      }
+      }
+    ]
+  },
+  "method": [
+    {
+      "type": "action",
+      "name": "tc_redis_latency",
+      "provider": {
+        "type": "python",
+        "module": "chaos.actions.network",
+        "func": "inject_latency",
+        "arguments": {
+          "interface": "eth0",
+          "latency_ms": 400,
+          "duration_seconds": 60
+        }
+      }
+    }
+  ],
+  "rollbacks": [
+    {
+      "type": "action",
+      "name": "tc_redis_clear",
+      "provider": {
+        "type": "python",
+        "module": "chaos.actions.network",
+        "func": "clear_latency",
+        "arguments": {
+          "interface": "eth0"
+        }
+      }
+    }
+  ]
+}
+

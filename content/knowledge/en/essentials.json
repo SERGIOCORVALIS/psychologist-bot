@@ -1,0 +1,21 @@
+[
+  {
+    "id": "grounding_breathing",
+    "title": "Box Breathing Technique",
+    "body": "Box breathing helps calm the nervous system by inhaling for four counts, holding for four, exhaling for four, and holding again. Repeat for at least four cycles while focusing on the breath.",
+    "topics": ["stress", "anxiety", "panic"]
+  },
+  {
+    "id": "values_reflection",
+    "title": "Values Reflection Prompt",
+    "body": "Take five minutes to write about a value that matters to you (family, growth, integrity). Describe how it has shown up this week and one way you can honour it tomorrow.",
+    "topics": ["motivation", "self-esteem", "reflection"]
+  },
+  {
+    "id": "support_network",
+    "title": "Mapping Your Support Network",
+    "body": "List three people or communities you can reach out to when feeling overwhelmed. Note how each person supports you and the best way to contact them.",
+    "topics": ["relationships", "support", "connection"]
+  }
+]
+
